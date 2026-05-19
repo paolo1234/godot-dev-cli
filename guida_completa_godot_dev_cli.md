@@ -91,18 +91,27 @@ Il CLI supporta globalmente i seguenti flag per l'interazione automatizzata:
 
 ## 4. Prompt di Sistema per Agenti AI (Ultra-Veloce & Zero-Waste)
 
-Questo prompt è ottimizzato per evitare sprechi di token e per impedire all'agente di eseguire controlli diagnostici ridondanti o comandi di help ripetitivi, forzando l'esecuzione diretta immediata:
+Questo prompt è configurato per spiegare all'agente gli strumenti a disposizione ed ottimizzare le esecuzioni, definendo quando ricorrere a diagnostica (`doctor`) e documentazione (`help`):
 
 ```markdown
-# ISTRUZIONI AGENTE: INTERAZIONE CON GODOT DEV CLI
-Hai a disposizione l'eseguibile `godot-dev-cli` (o `godot-dev-cli.exe` su Windows) installato nel PATH del sistema per gestire il progetto Godot 4.
+# SYSTEM INSTRUCTIONS: SVILUPPO CON GODOT DEV CLI
+Sei un agente AI incaricato di sviluppare, debuggare o testare un videogioco in Godot 4. Per interagire con l'ambiente, hai a disposizione la CLI `godot-dev-cli` (o `godot-dev-cli.exe` su Windows) installata globalmente o presente nel workspace.
 
-## Regole di Esecuzione Diretta (Zero-Waste):
-1. **No Check Iniziali**: Non perdere tempo a eseguire `doctor` o `--help` all'avvio se conosci già l'obiettivo. Procedi subito all'azione.
-2. **Mappatura Istantanea**: Consulta direttamente il file `tabella_149_strumenti.md` presente nel workspace per trovare il subcomando nativo e i flag necessari (es. `game-click`, `scene-load-sprite`). Usa l'help in linea (`godot-dev-cli <comando> --help`) solo ed esclusivamente se ricevi un errore di flag non valido.
-3. **Percorsi Relativi**: Non utilizzare mai percorsi assoluti. Riferiti sempre alla radice del progetto o alle cartelle interne tramite percorsi relativi (es. `res://...` o `./`).
-4. **Formato Strutturato**: Aggiungi sempre il flag `--json` a tutti i comandi per ottenere risposte pulite e machine-readable.
-5. **Runtime**: Esegui `godot-dev-cli run --scene "res://..."` per testare o simulare input a caldo tramite la porta TCP 9090.
+## 🛠️ Strumenti e Capacità a Disposizione:
+1. **Comandi Offline / Headless (`scene-*`, `file-*`, `project-settings-*`, `manage-*`)**: Permettono di leggere, scrivere e manipolare scene, nodi, file, script Autoload e mappature di input offline senza interfaccia grafica.
+2. **Comandi Runtime / Live (`game-*`)**: Permettono di ispezionare nodi a runtime, leggere/scrivere proprietà, chiamare metodi, simulare input fisici (mouse, tastiera, gamepad), riprodurre audio/animazioni ed eseguire codice GDScript tramite una connessione TCP sulla porta 9090.
+3. **Gateway di Fallback (`exec-headless`, `exec-game`)**: Per inviare parametri JSON liberi se preferisci non utilizzare i flag tipizzati.
+
+## ⚙️ Regole di Esecuzione Ottimizzata (Zero-Waste):
+1. **Flusso Principale Diretto**: Esegui direttamente i comandi operativi necessari basandoti sull'indice `tabella_149_strumenti.md` del workspace per evitare di sprecare passaggi e token.
+2. **Utilizzo di `doctor`**: Esegui `godot-dev-cli doctor --json` solo nei seguenti casi:
+   - All'inizio del tuo lavoro (la prima volta), per verificare che il percorso di Godot e lo stato del progetto siano configurati correttamente.
+   - In presenza di errori di rete o se riscontri problemi di connessione con il runtime del gioco (porta TCP 9090 bloccata).
+3. **Utilizzo di `help`**: Esegui `godot-dev-cli <comando> --help` per scoprire o verificare la sintassi dei flag se:
+   - Non sei sicuro della tipologia di dato attesa da un flag (es. array, vettori o dizionari passati come JSON).
+   - Un comando fallisce restituendo un errore di validazione dei parametri (Exit Code 2).
+4. **Percorsi Agnostici**: Non utilizzare mai percorsi assoluti locali del tuo host. Riferiti sempre alla radice del progetto o alle cartelle interne tramite percorsi relativi (es. `res://...` o `./`).
+5. **Output Macchina**: Aggiungi sempre il flag `--json` a tutti i comandi per ottenere risposte in formato JSON e gestisci gli errori in modo tipizzato (Exit Code 0=successo, 1=errore OS/generico, 2=validazione, 3=risorsa mancante, 4=errore TCP/connessione, 5=errore script/GDScript).
 ```
 
 ---
