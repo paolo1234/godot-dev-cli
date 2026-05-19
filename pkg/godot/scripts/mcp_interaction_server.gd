@@ -100,6 +100,8 @@ func _handle_command(json_str: String) -> void:
 		return
 
 	var command: String = data.get("command", "")
+	if command.begins_with("game_"):
+		command = command.substr(5)
 	var params: Dictionary = data.get("params", {})
 
 	match command:
