@@ -13,7 +13,7 @@ Questa guida fornisce istruzioni dettagliate per compilare, configurare ed utili
                   │            godot-dev-cli                │
                   │   (Go Binary - Embeds GDScripts)        │
                   └────────────────────┬────────────────────┘
-                                       │
+                                        │
                 ┌──────────────────────┴──────────────────────┐
                 ▼                                             ▼
      [Operazioni Headless]                          [Interazione Runtime]
@@ -31,8 +31,8 @@ Per semplificare la configurazione su Windows ed evitare di impostare manualment
 ### Configurazione Guidata su Windows (`setup.bat`)
 Eseguendo lo script `setup.bat`, verrai guidato nei seguenti passaggi:
 1. **Compilazione Automatica**: Se il binario `godot-dev-cli.exe` non è presente, lo script lo compila al volo (se il compilatore Go è installato).
-2. **Configurazione del PATH**: Ti chiede se desideri aggiungere permanentemente la cartella corrente al `PATH` del tuo utente Windows per poter richiamare `godot-dev-cli` da qualsiasi cartella o terminale.
-3. **Impostazione/Aggiornamento di Godot**: Verifica se Godot è rilevato nel sistema. Se non lo è o se desideri aggiornare la versione del motore (ad esempio quando si passa a una nuova release di Godot), ti permette di inserire il percorso completo dell'eseguibile e lo salva permanentemente nella variabile d'ambiente di sistema `GODOT_PATH`.
+2. **Configurazione del PATH**: Ti chiede se desideri aggiungere permanentemente la cartella corrente al `PATH` dell'utente per poter richiamare `godot-dev-cli` da qualsiasi cartella o terminale.
+3. **Impostazione/Aggiornamento di Godot**: Verifica se Godot è rilevato nel sistema. Se non lo è o se desideri aggiornare la versione del motore, ti permette di inserire il percorso dell'eseguibile e lo salva permanentemente nella variabile d'ambiente di sistema `GODOT_PATH`.
 
 Per eseguire l'aggiornamento del percorso del motore in qualsiasi momento, ti basterà riavviare `setup.bat`.
 
@@ -51,7 +51,7 @@ Se preferisci configurare manualmente o ti trovi su altri sistemi operativi (mac
     ```bash
     export PATH="$PATH:/percorso/della/cartella/del/binario"
     ```
-* **Associare Godot**: Definisci la variabile d'ambiente globale `GODOT_PATH` con il percorso assoluto all'eseguibile di Godot (es. `C:\Godot\godot.exe` o `/usr/bin/godot`).
+* **Associare Godot**: Definisci la variabile d'ambiente globale `GODOT_PATH` con il percorso assoluto all'eseguibile di Godot (es. `C:\percorso\a\godot.exe` o `/usr/bin/godot`).
 
 ---
 
@@ -83,28 +83,26 @@ Il CLI supporta globalmente i seguenti flag per l'interazione automatizzata:
 | **`manage-input-map`** | Associa tasti/azioni di input. | `--action`, `--action-name`, `--key`, `--deadzone` |
 | **`file-read`** | Legge un file (all'interno del progetto). | `--path` |
 | **`file-write`** | Crea o modifica un file. | `--path`, `--content` |
-| **`exec-headless`** | Gateway generico per qualsiasi operazione offline.| `--op`, `--params` (JSON) |
-| **`exec-game`** | Gateway generico per comandi TCP a runtime. | `--command`, `--params` (JSON) |
 
 > [!NOTE]
-> Per l'elenco completo dei 149 strumenti ereditati e come eseguirli tramite i gateway generici, consulta la [Tabella di Mappatura dei 149 Strumenti](file:///C:/Users/Paolo/Desktop/gamre/godot-dev-cli/tabella_149_strumenti.md).
+> Per l'elenco completo dei 149 strumenti ereditati e come eseguirli direttamente con i comandi nativi, consulta la [Tabella di Mappatura dei 149 Strumenti](tabella_149_strumenti.md).
 
 ---
 
-## 4. Prompt di Sistema Minimizzato e Ottimizzato per Agenti AI (Token-Saving)
+## 4. Prompt di Sistema per Agenti AI (Ultra-Veloce & Zero-Waste)
 
-Per risparmiare token di contesto (consumandone meno di 150), utilizza questo prompt sintetico. Insegna all'agente ad utilizzare il comando `--help` integrato per scoprire i parametri ed i comandi dinamicamente:
+Questo prompt è ottimizzato per evitare sprechi di token e per impedire all'agente di eseguire controlli diagnostici ridondanti o comandi di help ripetitivi, forzando l'esecuzione diretta immediata:
 
 ```markdown
-# STRUMENTO GODOT DEV CLI
-Hai accesso alla CLI `godot-dev-cli` (o `godot-dev-cli.exe` su Windows) per lo sviluppo di progetti Godot 4.
+# ISTRUZIONI AGENTE: INTERAZIONE CON GODOT DEV CLI
+Hai a disposizione l'eseguibile `godot-dev-cli` (o `godot-dev-cli.exe` su Windows) installato nel PATH del sistema per gestire il progetto Godot 4.
 
-## Regole di Utilizzo:
-1. **Rilevamento**: Invoca semplicemente `godot-dev-cli` (o `.\godot-dev-cli.exe`). Se non presente nel PATH, cercalo nel workspace corrente.
-2. **Auto-Documentazione (Token-Saving)**: Non ipotizzare parametri. Esegui `godot-dev-cli --help` per elencare i comandi e `godot-dev-cli <comando> --help` per scoprire flag e sintassi al bisogno.
-3. **Formato**: Aggiungi sempre `--json` per ricevere output strutturati.
-4. **Stato**: Esegui `godot-dev-cli doctor --json` all'avvio per verificare Godot e la porta TCP 9090.
-5. **Runtime**: Usa `godot-dev-cli run` per avviare il gioco (porta TCP 9090) e i sotto-comandi `game-*` o `exec-game` per interagire live.
+## Regole di Esecuzione Diretta (Zero-Waste):
+1. **No Check Iniziali**: Non perdere tempo a eseguire `doctor` o `--help` all'avvio se conosci già l'obiettivo. Procedi subito all'azione.
+2. **Mappatura Istantanea**: Consulta direttamente il file `tabella_149_strumenti.md` presente nel workspace per trovare il subcomando nativo e i flag necessari (es. `game-click`, `scene-load-sprite`). Usa l'help in linea (`godot-dev-cli <comando> --help`) solo ed esclusivamente se ricevi un errore di flag non valido.
+3. **Percorsi Relativi**: Non utilizzare mai percorsi assoluti. Riferiti sempre alla radice del progetto o alle cartelle interne tramite percorsi relativi (es. `res://...` o `./`).
+4. **Formato Strutturato**: Aggiungi sempre il flag `--json` a tutti i comandi per ottenere risposte pulite e machine-readable.
+5. **Runtime**: Esegui `godot-dev-cli run --scene "res://..."` per testare o simulare input a caldo tramite la porta TCP 9090.
 ```
 
 ---
